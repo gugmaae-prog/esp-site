@@ -1,0 +1,37 @@
+[
+  {
+    "find": "import { seamlessControlsMarkup } from \"./seamless-controls.js\";",
+    "replace": "import { applySecondaryLayout, secondaryLayoutAsset } from \"./secondary-layout.mjs\";\nimport { enhancePublicSurfaces } from \"./public-surfaces.mjs\";\nimport { seamlessControlsMarkup } from \"./seamless-controls.js\";",
+    "expected_count": 1
+  },
+  {
+    "find": "/__espacios/workspace-ui/20261212-nav-legacy-01/legacy.js",
+    "replace": "/__espacios/secondary-layout/20261214-v1/legacy.js",
+    "expected_count": 1
+  },
+  {
+    "find": "return new Response(themedHtml, {",
+    "replace": "return new Response(applySecondaryLayout(themedHtml, requestPath, publicNavigation), {",
+    "expected_count": 1
+  },
+  {
+    "find": "        const routePath = requestedUrl.pathname;",
+    "replace": "        const routePath = requestedUrl.pathname;\n        const secondaryAsset = secondaryLayoutAsset(request);\n        if (secondaryAsset) return secondaryAsset;\n        // Retain the existing authenticated legacy tools when their routes join this shell.\n        if (/^\\/(?:jobs|team|email-marketing)(?:\\/|$)/.test(routePath) || /^\\/es\\/noticias(?:\\/|$)/.test(routePath)) return proxyLegacyRoute(request);",
+    "expected_count": 1
+  },
+  {
+    "find": "incomingUrl.pathname.startsWith(\"/news/\")) {",
+    "replace": "incomingUrl.pathname.startsWith(\"/news/\") || /^\\/es\\/noticias(?:\\/|$)/.test(incomingUrl.pathname)) {",
+    "expected_count": 1
+  },
+  {
+    "find": "\t\treturn new Response(response.body, {\n\t\t\tstatus: response.status,\n\t\t\tstatusText: response.statusText,\n\t\t\theaders: new Headers(response.headers)\n\t\t});",
+    "replace": "\t\treturn enhancePublicSurfaces(request, new Response(response.body, {\n\t\t\tstatus: response.status,\n\t\t\tstatusText: response.statusText,\n\t\t\theaders: new Headers(response.headers)\n\t\t}));",
+    "expected_count": 1
+  },
+  {
+    "find": "\t\t\treturn new Response(newsroomResponse.body, {\n\t\t\t\tstatus: newsroomResponse.status,\n\t\t\t\tstatusText: newsroomResponse.statusText,\n\t\t\t\theaders: new Headers(newsroomResponse.headers)\n\t\t\t});",
+    "replace": "\t\t\treturn enhancePublicSurfaces(request, new Response(newsroomResponse.body, {\n\t\t\t\tstatus: newsroomResponse.status,\n\t\t\t\tstatusText: newsroomResponse.statusText,\n\t\t\t\theaders: new Headers(newsroomResponse.headers)\n\t\t\t}));",
+    "expected_count": 1
+  }
+]
